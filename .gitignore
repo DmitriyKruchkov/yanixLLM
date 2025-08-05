@@ -1,0 +1,6 @@
+venv/*
+scrapper/yanixlinks.csv
+scrapper/songs.zip
+scrapper/songs/*
+main
+
