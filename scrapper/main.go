@@ -138,7 +138,7 @@ func collectingLinksInCsv(filePath, search string, maxPages int) {
 	}
 }
 
-func collectingSongsFromCsv(filePath string) {
+func collectingSongsFromCsv(filePath, downloadDir string) {
 	linksFile, err := os.Open(filePath)
 	if err != nil {
 		fmt.Printf("Cant create file %s\n", filePath)
@@ -162,7 +162,7 @@ func collectingSongsFromCsv(filePath string) {
 		go func() {
 			defer wg.Done()
 			defer func() { <-semaphore }()
-			downloadSong("songs", line[1])
+			downloadSong(downloadDir, line[1])
 		} ()
 	}
 
@@ -181,6 +181,6 @@ func main() {
 		fmt.Println(err)
 	}
 	// downloading songs
-	collectingSongsFromCsv(csvFilename)
+	collectingSongsFromCsv(csvFilename, downloadDir)
 }
 
